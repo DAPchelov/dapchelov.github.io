@@ -23,6 +23,7 @@ const EditDocForm: React.FC = () => {
       <Paper sx={{
         display: 'flex',
         flexDirection: 'column',
+        rowGap: 1,
         padding: 1,
         boxShadow: 3,
       }}>
@@ -30,7 +31,6 @@ const EditDocForm: React.FC = () => {
           display: 'flex',
           alignItems: 'flex-start',
           columnGap: 1,
-          marginBottom: 1,
         }}>
           <TextField sx={{ width: '30%' }}
             multiline
@@ -63,10 +63,9 @@ const EditDocForm: React.FC = () => {
         <Box sx={{
           display: 'flex',
           columnGap: 1,
-          padding: 0,
         }}>
-          <Button variant='contained' sx={{ fontSize: 12, width: '20%' }} size='large' color='error' onClick={() => store.docController.deleteDoc()}>Удалить документ</Button>
-          <TextField sx={{ width: '60%' }}
+
+          <TextField sx={{ width: '50%' }}
             multiline
             id='filled-basic'
             label='Название изделия'
@@ -75,15 +74,21 @@ const EditDocForm: React.FC = () => {
             value={store.docController.prodName}
             onChange={(event: React.ChangeEvent<HTMLInputElement>) => store.docController.setProdName(event.target.value)}
           />
-          <Button variant='contained' sx={{ fontSize: 12, width: '20%' }} size='large' onClick={() => store.docController.editDoc()}>Изменить документ</Button>
+          <TextField sx={{ width: '50%' }}
+            multiline
+            id='filled-basic'
+            label='Примечание'
+            variant='filled'
+            color='success'
+            value={store.docController.note}
+            onChange={(event: React.ChangeEvent<HTMLInputElement>) => store.docController.setNote(event.target.value)}
+          />
         </Box>
         <Box sx={{
-            display: 'flex',
-            columnGap: 1,
-            justifyContent: 'space-between',
-            width: '30%',
-            paddingTop: 1,
-          }}>
+          display: 'flex',
+          justifyContent: 'space-between',
+          width: '30%',
+        }}>
           <TextField sx={{ width: '90%' }}
             multiline
             id='filled-basic'
@@ -94,6 +99,13 @@ const EditDocForm: React.FC = () => {
             onChange={(event: React.ChangeEvent<HTMLInputElement>) => setCrossedDoc(event.target.value)}
           />
           <Button variant='contained' sx={{ fontSize: 12, width: '10%' }} size='large' onClick={() => { crossedDoc && store.docController.addCrossedDoc(crossedDoc) }}>+1</Button>
+        </Box>
+        <Box sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+        }}>
+          <Button variant='contained' sx={{ fontSize: 12, width: '20%' }} size='large' color='error' onClick={() => store.docController.deleteDoc()}>Удалить документ</Button>
+          <Button variant='contained' sx={{ fontSize: 12, width: '20%' }} size='large' onClick={() => store.docController.editDoc()}>Изменить документ</Button>
         </Box>
       </Paper>
       <CrossedDocList />

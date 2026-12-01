@@ -5,6 +5,7 @@ class DocDto {
     docName;
     prodName;
     folderNum;
+    note;
 
     constructor(model) {
         this._id = model._id;
@@ -13,6 +14,7 @@ class DocDto {
         this.docName = model.docName;
         this.prodName = model.prodName;
         this.folderNum = model.folderNum;
+        this.note = model.note;
     };
 };
 

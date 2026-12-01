@@ -5,31 +5,27 @@ import { Button, Grid, Paper, TextField } from '@mui/material';
 import { Context } from '../../App'
 import UserFields from './UserFields';
 
-type IUserListForm = {
-  deleteButtonColor: "inherit" | "error" | "primary" | "secondary" | "info" | "success" | "warning";
-}
-
-const UserListForm: React.FC<IUserListForm> = (props: IUserListForm) => {
+const UserListForm: React.FC = () => {
 
   const store = useContext(Context);
   const switchUser = store.groupController.removeUserFromGroup.bind(store.groupController);
 
   return (
-    <Grid size={{ xs: 8, md: 8 }}>
+    <Grid sx={{ width: '100%' }}>
       <Paper elevation={2}
         sx={{
-          margin: 1,
+          // margin: 1,
           display: 'flex',
           flexDirection: 'column',
         }}>
         <ListItem disablePadding aria-multiline
-        sx={{
-          display: 'flex',
-          justifyContent: 'space-between',
-        }}>
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+          }}>
           <TextField sx={{
-            width: '90%',
-            marginRight: 1,
+            width: '100%',
+            // marginRight: 1,
           }}
             id='filled-basic'
             label='Название группы'
@@ -38,7 +34,6 @@ const UserListForm: React.FC<IUserListForm> = (props: IUserListForm) => {
             value={store.groupController.label}
             onChange={(event: React.ChangeEvent<HTMLInputElement>) => store.groupController.setLabel(event.target.value)}
           />
-          <Button variant='contained' sx={{ fontSize: 10, width: '15%', height: 56, marginRight: 1 }} size='large' color={props.deleteButtonColor} onClick={() => store.groupController.deleteGroup(store.groupController._id)}>Удалить группу</Button>
         </ListItem>
         <UserFields users={store.groupController.getGroupUsers()} groupId={store.groupController.label} ownerId={store.groupController.ownerId} switchUser={switchUser} />
       </Paper>

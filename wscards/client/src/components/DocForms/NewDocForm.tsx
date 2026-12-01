@@ -24,6 +24,7 @@ const NewDocForm: React.FC = () => {
       <Paper sx={{
         display: 'flex',
         flexDirection: 'column',
+        rowGap: 1,
         padding: 1,
         boxShadow: 3,
       }}>
@@ -31,7 +32,6 @@ const NewDocForm: React.FC = () => {
           display: 'flex',
           alignItems: 'flex-start',
           columnGap: 1,
-          marginBottom: 1,
         }}>
           <TextField sx={{ width: '30%' }}
             multiline
@@ -64,9 +64,9 @@ const NewDocForm: React.FC = () => {
         <Box sx={{
           display: 'flex',
           columnGap: 1,
-          padding: 0,
         }}>
-          <TextField sx={{ width: '100%' }}
+
+          <TextField sx={{ width: '50%' }}
             multiline
             id='filled-basic'
             label='Название изделия'
@@ -75,34 +75,35 @@ const NewDocForm: React.FC = () => {
             value={store.docController.prodName}
             onChange={(event: React.ChangeEvent<HTMLInputElement>) => store.docController.setProdName(event.target.value)}
           />
+          <TextField sx={{ width: '50%' }}
+            multiline
+            id='filled-basic'
+            label='Примечание'
+            variant='filled'
+            color='success'
+            value={store.docController.note}
+            onChange={(event: React.ChangeEvent<HTMLInputElement>) => store.docController.setNote(event.target.value)}
+          />
         </Box>
         <Box sx={{
-          display: 'flex',
+          display: 'grid',
+          gridTemplateColumns: '6fr 2fr 2fr 6fr',
           columnGap: 1,
-          paddingTop: 1,
           justifyContent: 'space-between',
-          width: '100%',
+          width: '100%'
         }}>
-          <Box sx={{
-            display: 'flex',
-            columnGap: 1,
-            justifyContent: 'space-between',
-            width: '30%'
-          }}>
-            <TextField sx={{ width: '90%' }}
-              multiline
-              id='filled-basic'
-              label='Заимствованный документ'
-              variant='filled'
-              color='success'
-              value={crossedDoc}
-              onChange={(event: React.ChangeEvent<HTMLInputElement>) => setCrossedDoc(event.target.value)}
-            />
-            <Button variant='contained' sx={{ fontSize: 12, width: '10%' }} size='large' onClick={() => { crossedDoc && store.docController.addCrossedDoc(crossedDoc) }}>+1</Button>
-          </Box>
-          <Box>
-            <Button variant='contained' sx={{ fontSize: 12, width: '100%', height: '100%' }} size='large' onClick={() => store.docController.postDoc(store.userController.user._id)}>Отправить документ</Button>
-          </Box>
+          <TextField
+            multiline
+            id='filled-basic'
+            label='Заимствованный документ'
+            variant='filled'
+            color='success'
+            value={crossedDoc}
+            onChange={(event: React.ChangeEvent<HTMLInputElement>) => setCrossedDoc(event.target.value)}
+          />
+          <Button variant='contained' sx={{ fontSize: 12 }} size='large' onClick={() => { crossedDoc && store.docController.addCrossedDoc(crossedDoc) }}>Добавить</Button>
+          <Box></Box>
+          <Button variant='contained' sx={{ fontSize: 12, height: '100%' }} size='large' onClick={() => store.docController.postDoc(store.userController.user._id)}>Отправить документ</Button>
         </Box>
       </Paper>
       <CrossedDocList />
@@ -112,3 +113,4 @@ const NewDocForm: React.FC = () => {
 };
 
 export default observer(NewDocForm);
+{/* <Button variant='contained' sx={{ fontSize: 12, width: '100%', height: '100%' }} size='large' onClick={() => store.docController.postDoc(store.userController.user._id)}>Отправить документ</Button> */ }

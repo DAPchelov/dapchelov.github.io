@@ -13,7 +13,8 @@ export interface IEditableDoc {
     docName: string,
     prodName: string,
     folderNum: string,
-    crossedDocs: string[];
+    crossedDocs: string[],
+    note: string,
 }
 
 class NewDocController {
@@ -25,13 +26,14 @@ class NewDocController {
     prodName: string = '';
     folderNum: string = '';
     crossedDocs: string[] = [];
+    note: string = '';
 
     socket: Socket = {} as Socket;
 
     addedDocs: IAddedDoc[] = [];
     foundDocs: IEditableDoc[] = [];
 
-    constructor(_id: string, creatorId: string, docDecNum: string, docName: string, prodName: string, folderNum: string, crossedDocs: string[], socket: Socket) {
+    constructor(_id: string, creatorId: string, docDecNum: string, docName: string, prodName: string, folderNum: string, crossedDocs: string[], note: string, socket: Socket) {
 
         this._id = _id;
         this.creatorId = creatorId;
@@ -40,6 +42,7 @@ class NewDocController {
         this.prodName = prodName;
         this.folderNum = folderNum;
         this.crossedDocs = crossedDocs;
+        this.note = note;
         this.socket = socket;
         makeAutoObservable(this);
 
@@ -69,7 +72,8 @@ class NewDocController {
                 this.setDocName(editableDoc.docName);
                 this.setProdName(editableDoc.prodName);
                 this.setFolderNum(editableDoc.folderNum);
-                this.setCrossedDocs(editableDoc.crossedDocs)
+                this.setCrossedDocs(editableDoc.crossedDocs);
+                this.setNote(editableDoc.note);
             }
         });
         this.socket.on('TakeDeletedDocDecNum', async (deletedDocDecNum: string | null) => {
@@ -108,6 +112,9 @@ class NewDocController {
     }
     setCrossedDocs(newCrossedDocs: string[]) {
         this.crossedDocs = newCrossedDocs;
+    }
+    setNote(newNote: string) {
+        this.note = newNote;
     }
 
     pushAddedDoc(newDoc: IAddedDoc) {
@@ -156,7 +163,8 @@ class NewDocController {
         this.setDocName('');
         this.setProdName('');
         this.setFolderNum('');
-        this.setCrossedDocs(['']);
+        this.setCrossedDocs([]);
+        this.setNote('');
     }
 
     getEditableDoc(docId: string | number) {
@@ -181,11 +189,12 @@ class NewDocController {
                 prodName: this.prodName,
                 folderNum: this.folderNum,
                 crossedDocs: this.crossedDocs,
+                note: this.note,
             };
             if (this.checkDocFields()) {
                 this.socket.emit('PostDoc', { newDoc: newDoc, creatorId });
-                this.docName = '';
-                this.promtNextDocDecNum();
+                // this.promtNextDocDecNum(); // Отключено из-за неудобства, полная очистка удобнее
+                this.clearForm();
             }
         } catch (e: any) {
             console.log(e.response?.data?.message);
@@ -202,6 +211,7 @@ class NewDocController {
                 prodName: this.prodName,
                 folderNum: this.folderNum,
                 crossedDocs: this.crossedDocs,
+                note: this.note,
             };
             if (this.checkDocFields()) {
                 this.checkDocFields();

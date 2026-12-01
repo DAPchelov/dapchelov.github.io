@@ -2,8 +2,7 @@ import Paper from '@mui/material/Paper';
 import { useContext, useEffect } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Context } from '../App'
-import { Button } from '@mui/material';
-import Grid from '@mui/material/Grid';
+import { Box, Button } from '@mui/material';
 import UserSearchForm from './UsersFields/UserSearchForm';
 import UserListForm from './UsersFields/UserListForm';
 
@@ -28,16 +27,14 @@ const NewGroupForm: React.FC = () => {
   })
 
   return (
-    <Paper elevation={2} sx={{
-    }}>
-      <Grid container spacing={0} sx={{
-      }}>
-        <UserListForm deleteButtonColor="primary"/>
-        <UserSearchForm />
-        <Grid size={{ xs: 12, md: 12 }}>
+    <Paper elevation={2}>
+      <Box sx={{ display: 'grid', columnGap: 1, gridTemplateColumns: '4fr 3fr', padding: 1 }}>
+        <Box sx={{ display: 'flex', rowGap: 1, flexDirection: 'column', alignItems: 'center', justifyContent: 'stretch' }}>
+          <UserListForm />
           <Button variant={'contained'} sx={{ fontSize: 12, width: '100%' }} size='small' onClick={() => pushCallback()}>Создать группу</Button>
-        </Grid>
-      </Grid>
+        </Box>
+        <UserSearchForm />
+      </Box>
     </Paper>
   );
 };

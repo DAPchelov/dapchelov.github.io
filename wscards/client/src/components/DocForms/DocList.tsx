@@ -17,7 +17,7 @@ const DocList: React.FC = () => {
     }, [])
 
     const navigateCallback = (docId: string | number) => {
-       
+
         store.docController.getEditableDoc(docId);
         navigate('/editdoc')
     };
@@ -31,23 +31,24 @@ const DocList: React.FC = () => {
     }
 
     const columns: GridColDef[] = [
-        { field: 'docDecNum', headerName: 'Документ', flex: 16, minWidth: 120, maxWidth: 300 },
-        { field: 'docName', headerName: 'Наименование', flex: 16 },
-        { field: 'prodName', headerName: 'Название изделия', flex: 16 },
-        { field: 'folderNum', headerName: '№ папки', flex: 8, maxWidth: 150 },
+        { field: 'docDecNum', headerName: 'Документ', flex: 8, minWidth: 120, maxWidth: 300 },
+        { field: 'docName', headerName: 'Наименование', flex: 10 },
+        { field: 'prodName', headerName: 'Название изделия', flex: 10 },
+        { field: 'folderNum', headerName: '№ папки', flex: 4, maxWidth: 100 },
+        { field: 'note', headerName: 'Примечание', flex: 10 },
         {
             field: 'numCrossings', headerName: '<->', flex: 6, maxWidth: 60, hideSortIcons: true,
-            renderCell: ({ row }: Partial<GridRowParams>) => (<Chip label = {row.crossedDocs.length}/>)
+            renderCell: ({ row }: Partial<GridRowParams>) => (<Chip label={row.crossedDocs.length} />)
         },
         {
-            field: 'docEdit', headerName: '', flex: 14, maxWidth: 160, hideSortIcons: true,
+            field: 'docEdit', headerName: '', flex: 16, maxWidth: 165, hideSortIcons: true,
             renderCell: ({ row }: Partial<GridRowParams>) => editingButton(row._id)
         },
     ];
 
 
 
-    const paginationModel = { page: 0, pageSize: 11 };
+    const paginationModel = { page: 0, pageSize: 100 };
 
     return (
         <Paper sx={{ width: '100%' }}>
@@ -56,10 +57,11 @@ const DocList: React.FC = () => {
                 rows={store.docController.foundDocs}
                 columns={columns}
                 initialState={{ pagination: { paginationModel } }}
-                pageSizeOptions={[5, 11, 22, 100]}
+                pageSizeOptions={[5, 10, 22, 100]}
                 disableColumnFilter={true}
                 disableColumnMenu={true}
                 sx={{ border: 0 }}
+                rowHeight={35}
             />
         </Paper>
     );

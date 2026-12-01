@@ -13,16 +13,15 @@ const UserSearchForm: React.FC = () => {
 
     useEffect(() => {
         store.groupController.receiveAllUsers(store.authController.userId);
-    },[])
+    }, [])
 
     const filteredUsersByPromt = store.groupController.allUsers.filter(user => {
         return user.login.toLowerCase().includes(searchRequest);
     })
 
     return (
-        <Grid size={{ xs: 4, md: 4 }}>
+        <Grid>
             <Paper elevation={2} sx={{
-                margin: 1,
                 display: 'flex',
                 flexDirection: 'column',
                 overflow: 'hidden',
@@ -36,7 +35,7 @@ const UserSearchForm: React.FC = () => {
                         onChange={(e) => setSearchRequest(e.target.value)}
                     />
                 </ListItem>
-                <UserFields users={filteredUsersByPromt} groupId='searchForm' switchUser={switchUser} ownerId={undefined}/>
+                <UserFields users={filteredUsersByPromt} groupId='searchForm' switchUser={switchUser} ownerId={undefined} />
             </Paper>
         </Grid>
     );

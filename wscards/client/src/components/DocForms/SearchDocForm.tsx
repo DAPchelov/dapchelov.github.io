@@ -1,5 +1,5 @@
 import TextField from '@mui/material/TextField';
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Context } from '../App'
 import { Box, Button, Paper } from '@mui/material';
@@ -10,6 +10,11 @@ const SearchDocForm: React.FC = () => {
     const store = useContext(Context);
     const [searchType, setSearchType] = useState('docDecNum');
     const [searchPromt, setSearchPromt] = useState('');
+
+    useEffect(() => {
+            store.docController.foundDocs.length = 0;
+            store.docController.searchDocs('docDecNum', '')
+        }, [])
 
     return (
             <Paper sx={{

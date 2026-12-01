@@ -16,6 +16,7 @@ const DocSchema = new Schema({
     prodName: { type: String },
     folderNum: { type: String, required: true },
     crossedDocs: [{ type: String }],
+    note: { type: String },
 })
 
 const DocModel = model('Doc', DocSchema);

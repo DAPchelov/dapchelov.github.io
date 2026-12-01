@@ -13,6 +13,7 @@ class DocService {
                 prodName: postDoc.prodName,
                 folderNum: postDoc.folderNum,
                 crossedDocs: postDoc.crossedDocs,
+                note: postDoc.note,
             }
             const candidate = await DocModel.findOne({ docDecNum: newDoc.docDecNum });
             if (candidate) {
@@ -30,7 +31,7 @@ class DocService {
 
     async editDoc(newDoc) {
         try {
-            await DocModel.updateOne({ _id: newDoc._id }, { $set: { creatorId: newDoc.creatorId, docDecNum: newDoc.docDecNum, docName: newDoc.docName, prodName: newDoc.prodName, folderNum: newDoc.folderNum, crossedDocs: newDoc.crossedDocs } });
+            await DocModel.updateOne({ _id: newDoc._id }, { $set: { creatorId: newDoc.creatorId, docDecNum: newDoc.docDecNum, docName: newDoc.docName, prodName: newDoc.prodName, folderNum: newDoc.folderNum, crossedDocs: newDoc.crossedDocs, note: newDoc.note, } });
             return ({ _id: newDoc._id, docDecNum: newDoc.docDecNum });
         } catch (error) {
             console.log(error);

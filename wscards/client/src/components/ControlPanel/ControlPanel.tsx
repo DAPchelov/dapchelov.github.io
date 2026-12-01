@@ -24,8 +24,8 @@ const ControlPanel: React.FC = () => {
         width: '70%',
         maxWidth: '800px',
       }}>
-        <Button variant='contained' sx={{ fontSize: 10, width: '100%' }} size='small' onClick={() => navigate('/')}>Карточки</Button>
-        <Button variant='contained' sx={{ fontSize: 10, width: '100%' }} size='small' onClick={() => navigate('/newcard')}>Новая карточка</Button>
+        <Button variant='contained' sx={{ fontSize: 10, width: '100%' }} size='small' onClick={() => navigate('/')}>Задачи</Button>
+        <Button variant='contained' sx={{ fontSize: 10, width: '100%' }} size='small' onClick={() => navigate('/newcard')}>Новая задача</Button>
         <Button variant='contained' sx={{ fontSize: 10, width: '100%' }} size='small' color='secondary' onClick={() => navigate('/groups')}>Группы</Button>
         <Button variant='contained' sx={{ fontSize: 10, width: '100%' }} size='small' color='secondary' onClick={() => navigate('/newgroup')}>Новая группа</Button>
         <Button variant='contained' sx={{ fontSize: 10, width: '100%' }} size='small' color='inherit' onClick={() => navigate('/docs')}>Документы</Button>

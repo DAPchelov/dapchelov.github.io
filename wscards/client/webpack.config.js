@@ -1,7 +1,7 @@
 
 export default {
     devServer: {
-        open: false,
+        open: true,
         port: 3000,
     }
 }

@@ -1,7 +1,8 @@
 #include "Registers.h"
 #include <stack>
 #include <iostream>
-
+#include <conio.h>
+#include <algorithm>
 
 Registers::Registers()
 {
@@ -17,6 +18,11 @@ std::stack<double> Registers::getRegs() const
     return regs;
 }
 
+void Registers::push(std::string newElement)
+{
+    std::replace(newElement.begin(), newElement.end(), ',', '.');
+    regs.push(std::stod(newElement));
+};
 void Registers::push(double newElement)
 {
     regs.push(newElement);

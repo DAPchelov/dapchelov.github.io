@@ -1,5 +1,7 @@
 #pragma once
+#include <iostream>
 #include <stack>
+
 
 class Registers
 {
@@ -13,6 +15,7 @@ public:
 
     std::stack<double> getRegs() const;
 
+    void push(std::string newElement);
     void push(double newElement);
 
     double getOut();

@@ -3,6 +3,8 @@
 #include <stack>
 #include <sstream>
 #include <conio.h>
+#include <algorithm>
+#include <iomanip>
 
 #include "Registers.h"
 
@@ -73,6 +75,7 @@ int main()
     enableANSI();
     SetConsoleCP(65001);
     SetConsoleOutputCP(65001);
+    std::cout << std::setprecision(15);
 
     double num1, num2, result = 0;
     Registers regs;
@@ -84,13 +87,14 @@ int main()
         drawMenu(regs.getRegs(), result, line, message);
         message = ""; // Если было сообщение в меню, то стираем его чтобы отрисовать его только 1 раз до следующего ввода
 
-        int ch = _getch(); // Читаем клавишу ввода с клавиатуры
+        char ch = _getch(); // Читаем клавишу ввода с клавиатуры
 
         if (ch == '+' || ch == '-' || ch == '*' || ch == '/') // Блок отрабатывает мгновенные нажатия клавиш - операторов
         {
+            std::replace(line.begin(), line.end(), ',', '.');
             if (!line.empty() && isNumber(line)) // При получении оператора - загрузить строку текущую в регистр
             {
-                regs.push(std::stod(line));
+                regs.push(line);
                 line = "";
             }
 
@@ -149,15 +153,16 @@ int main()
 
         if (ch == '\r')
         { // Enter → конец строки, блок отрабатывающий многобуквенные команды по нажатию "Enter"
+            std::replace(line.begin(), line.end(), ',', '.');
             if (!line.empty() && isNumber(line))
             {
-                regs.push(std::stod(line));
+                regs.push(line);
                 line = "";
             }
             continue;
         }
 
-        if (ch == 'c')
+        if ((ch == 'c') || (ch == 'с'))
         { // Если поступает команда С (Clear) то очистить регистры
             regs.clear();
             line = "";

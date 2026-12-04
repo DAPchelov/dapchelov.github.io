@@ -1,20 +1,20 @@
-#include "Help.h"
-#include <conio.h>
+// #include "Help.h"
+// #include <conio.h>
 
-Help::Help()
-{
-}
+// Help::Help()
+// {
+// }
 
-std::string line = "";
+// std::string line = "";
 
-void Help::help() const
-{
-    while (true)
-    {
-        // Рисуем меню
+// void Help::help() const
+// {
+//     while (true)
+//     {
+//         // Рисуем меню
 
-        int ch = _getch(); // Читаем клавишу ввода с клавиатуры
+//         int ch = _getch(); // Читаем клавишу ввода с клавиатуры
 
-        line.push_back(ch);
-    }
-}
+//         line.push_back(ch);
+//     }
+// }

@@ -4,14 +4,6 @@ TARGET = Calc.exe
 SRCS = $(wildcard *.cpp)
 OBJ := icon.o
 
-# all: $(TARGET)
-
-# $(TARGET): $(SRCS)
-# 	$(CXX) $(CXXFLAGS) $^ -o $@
-
-# clean:
-# 	-$(RM) $(TARGET)
-
 all: $(TARGET)
 
 $(TARGET): $(OBJ) $(SRCS)

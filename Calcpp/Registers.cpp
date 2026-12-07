@@ -4,9 +4,7 @@
 #include <conio.h>
 #include <algorithm>
 
-Registers::Registers()
-{
-}
+Registers::Registers() {}
 
 char Registers::getLength() const
 {
@@ -30,7 +28,8 @@ void Registers::push(double newElement)
 
 double Registers::getOut()
 {
-    if (regs.empty()) {
+    if (regs.empty())
+    {
         std::cerr << "Ошибка, регистр пуст" << std::endl;
         return 0;
     }

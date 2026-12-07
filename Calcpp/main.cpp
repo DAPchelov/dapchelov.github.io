@@ -1,90 +1,23 @@
-#include <iostream>
-#include <windows.h>
-#include <stack>
-#include <sstream>
 #include <conio.h>
 #include <algorithm>
-#include <iomanip>
 
 #include "Registers.h"
-
-void enableANSI()
-{ // Включаем поддержку ANSI комманд в строке Windows
-    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
-    DWORD dwMode = 0;
-    GetConsoleMode(hOut, &dwMode);
-    dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
-    SetConsoleMode(hOut, dwMode);
-}
-
-bool isNumber(const std::string &line)
-{ // Определяем является ли введёная строка числом
-    if (line.empty())
-        return false;
-    std::stringstream ss(line);
-    double d;
-    return (ss >> d) && (ss >> std::ws).eof();
-}
-
-void printRegs(std::stack<double> myStack)
-{ // Выводим значения регистров
-    char regNum = 0;
-
-    for (char index = 0; index < 10; index++)
-    {
-        if (!myStack.empty())
-        {
-            std::cout << myStack.top() << "                                                                " << std::endl;
-            myStack.pop();
-        }
-        else
-        {
-            std::cout << "" << "                                                                " << std::endl;
-        }
-        if (index == 1)
-        {
-            std::cout << "----------------" << std::endl;
-        }
-    }
-}
-
-void drawMenu(std::stack<double> regs, double result, std::string input, std::string message)
-{ // Отрисовка меню
-    std::cout << "\033[2J\033[H";
-    std::cout << "Калькулятор\n";
-    std::cout << "c - сброс, e - выход, Enter - ввод\n";
-    std::cout << "================================================================\n";
-    std::cout << "Значения регистров:\n";
-    printRegs(regs);
-    std::cout << "================================================================\n";
-    std::cout << "Результат: ";
-    if (message.empty())
-    {
-        std::cout << result;
-    }
-    else
-    {
-        std::cout << message;
-    }
-    std::cout << "                                                                " << std::endl;
-    std::cout << "Введите значение в регистр или команду: << " << input;
-}
+#include "Utilites.h"
 
 int main()
 {
-    enableANSI();
-    SetConsoleCP(65001);
-    SetConsoleOutputCP(65001);
-    std::cout << std::setprecision(15);
+    Utilites Utilites;
 
     double num1, num2, result = 0;
     Registers regs;
     std::string line, message = "";
 
+    Utilites.setupIO();
+
     while (true)
     {
         // Рисуем меню
-        drawMenu(regs.getRegs(), result, line, message);
+        Utilites.drawMenu(regs.getRegs(), result, line, message);
         message = ""; // Если было сообщение в меню, то стираем его чтобы отрисовать его только 1 раз до следующего ввода
 
         char ch = _getch(); // Читаем клавишу ввода с клавиатуры
@@ -92,7 +25,7 @@ int main()
         if (ch == '+' || ch == '-' || ch == '*' || ch == '/') // Блок отрабатывает мгновенные нажатия клавиш - операторов
         {
             std::replace(line.begin(), line.end(), ',', '.');
-            if (!line.empty() && isNumber(line)) // При получении оператора - загрузить строку текущую в регистр
+            if (!line.empty() && Utilites.isNumber(line)) // При получении оператора - загрузить строку текущую в регистр
             {
                 regs.push(line);
                 line = "";
@@ -154,7 +87,7 @@ int main()
         if (ch == '\r')
         { // Enter → конец строки, блок отрабатывающий многобуквенные команды по нажатию "Enter"
             std::replace(line.begin(), line.end(), ',', '.');
-            if (!line.empty() && isNumber(line))
+            if (!line.empty() && Utilites.isNumber(line))
             {
                 regs.push(line);
                 line = "";

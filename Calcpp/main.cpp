@@ -3,12 +3,13 @@
 
 #include "Registers.h"
 #include "Utilites.h"
+#include "Arithmetic.hpp"
 
 int main()
 {
     Utilites Utilites;
 
-    double num1, num2, result = 0;
+    double operand1, operand2, result = 0;
     Registers regs;
     std::string line, message = "";
 
@@ -20,12 +21,13 @@ int main()
         Utilites.drawMenu(regs.getRegs(), result, line, message);
         message = ""; // Если было сообщение в меню, то стираем его чтобы отрисовать его только 1 раз до следующего ввода
 
-        char ch = _getch(); // Читаем клавишу ввода с клавиатуры
+        char op = _getch(); // Читаем клавишу ввода с клавиатуры
 
-        if (ch == '+' || ch == '-' || ch == '*' || ch == '/') // Блок отрабатывает мгновенные нажатия клавиш - операторов
+        if (op == '+' || op == '-' || op == '*' || op == '/') // Блок отрабатывает мгновенные нажатия клавиш - операторов
         {
-            std::replace(line.begin(), line.end(), ',', '.');
-            if (!line.empty() && Utilites.isNumber(line)) // При получении оператора - загрузить строку текущую в регистр
+            std::replace(line.begin(), line.end(), ',', '.'); // Заменяем запятые на точки при вводе строки
+
+            if (!line.empty() && Utilites.isNumber(line)) // При получении оператора - загрузить текущую строку в регистр
             {
                 regs.push(line);
                 line = "";
@@ -40,39 +42,19 @@ int main()
             else
             {
                 // Достаём две переменных сверху из регистров
-                num1 = regs.getOut();
-                num2 = regs.getOut();
+                operand1 = regs.getOut();
+                operand2 = regs.getOut();
+
+                if ((operand1 == 0) && (op == '/')) // Проверяем операцию деления на 0
+                {
+                    message = "Ошибка деления на 0";
+                    regs.push(operand2);
+                    regs.push(operand1);
+                    continue;
+                }
 
                 // Вычисляем арифметику
-                if (ch == '+')
-                {
-                    result = num2 + num1;
-                }
-
-                if (ch == '-')
-                {
-                    result = num2 - num1;
-                }
-
-                if (ch == '*')
-                {
-                    result = num2 * num1;
-                }
-
-                if (ch == '/')
-                {
-                    if (num1 == 0)
-                    {
-                        message = "Ошибка деления на 0";
-                        regs.push(num2);
-                        regs.push(num1);
-                        continue;
-                    }
-                    else
-                    {
-                        result = num2 / num1;
-                    }
-                }
+                result = arithmetic::math(op, operand2, operand1);
 
                 // Пушим результат вычисления в регистр
                 regs.push(result);
@@ -84,7 +66,7 @@ int main()
             }
         }
 
-        if (ch == '\r')
+        if (op == '\r')
         { // Enter → конец строки, блок отрабатывающий многобуквенные команды по нажатию "Enter"
             std::replace(line.begin(), line.end(), ',', '.');
             if (!line.empty() && Utilites.isNumber(line))
@@ -95,7 +77,7 @@ int main()
             continue;
         }
 
-        if ((ch == 'c') || (ch == 'с'))
+        if ((op == 'c') || (op == 'с'))
         { // Если поступает команда С (Clear) то очистить регистры
             regs.clear();
             line = "";
@@ -103,12 +85,12 @@ int main()
             continue;
         }
 
-        if (ch == 'e')
+        if (op == 'e')
         { // Если поступает команда выход, то прервать цикл
             break;
         }
 
-        if (ch == 8)
+        if (op == 8)
         { // Backspace. Укорачивает переменную ввода по нажатию "Backspace"
             if (!line.empty())
             {
@@ -118,7 +100,7 @@ int main()
         }
 
         // Если ни одна из реакций не сработала на нажатие клавиши, то прибавляем значение клавиши к строке ввода
-        line.push_back(ch);
+        line.push_back(op);
     }
     return 0;
 };

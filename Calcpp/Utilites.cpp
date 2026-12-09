@@ -17,7 +17,7 @@ bool Utilites::isNumber(const std::string &line) const
     return (ss >> d) && (ss >> std::ws).eof();
 }
 
-void Utilites::printRegs(std::stack<double> myStack)
+void Utilites::printRegs(std::stack<double> myStack) 
 { // Выводим значения регистров
     char regNum = 0;
 

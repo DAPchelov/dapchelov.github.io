@@ -33,6 +33,8 @@ class NewDocController {
     addedDocs: IAddedDoc[] = [];
     foundDocs: IEditableDoc[] = [];
 
+    docsQuantity: number = 0;
+
     constructor(_id: string, creatorId: string, docDecNum: string, docName: string, prodName: string, folderNum: string, crossedDocs: string[], note: string, socket: Socket) {
 
         this._id = _id;
@@ -83,11 +85,18 @@ class NewDocController {
                 this.filterAddedDocsByDocDecNum(deletedDocDecNum);
             }
         });
-        this.socket.on('TakeFoundedDocs', async (foundedDocs: IEditableDoc[] | null) => {
-            if (foundedDocs === null) {
+        // this.socket.on('TakeFoundedDocs', async (foundedDocs: IEditableDoc[] | null) => {
+        //     if (foundedDocs === null) {
+        //         alert('Ошибка, документы не найдены');
+        //     } else {
+        //         this.foundDocs = foundedDocs;
+        //     }
+        // });
+        this.socket.on('TakeDocsQuantity', async (docsQuantity: number) => {
+            if (docsQuantity === 0) {
                 alert('Ошибка, документы не найдены');
             } else {
-                this.foundDocs = foundedDocs;
+                this.docsQuantity = docsQuantity;
             }
         });
     }
@@ -178,6 +187,10 @@ class NewDocController {
 
     searchDocs(searchType: string, searchPromt: string) {
         this.socket.emit('SearchDocs', { searchType: searchType, searchPromt: searchPromt });
+    }
+
+    getPage(startNum: number, endNum: number) {
+        this.socket.emit('GetDocsPage', { startNum: startNum, endNum: endNum });
     }
 
     postDoc(creatorId: string) {

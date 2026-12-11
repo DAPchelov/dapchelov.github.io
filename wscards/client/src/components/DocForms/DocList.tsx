@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { observer } from 'mobx-react-lite';
-import { Button, Chip, Paper } from '@mui/material';
+import { Button, Chip, Paper, Typography } from '@mui/material';
 import { DataGrid, GridColDef, GridRowParams } from '@mui/x-data-grid';
 
 import { useNavigate } from 'react-router-dom';
@@ -52,6 +52,7 @@ const DocList: React.FC = () => {
 
     return (
         <Paper sx={{ width: '100%' }}>
+            <Typography>{store.docController.docsQuantity}</Typography>
             <DataGrid
                 getRowId={(doc) => doc._id}
                 rows={store.docController.foundDocs}

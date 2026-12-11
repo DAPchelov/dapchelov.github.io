@@ -1,6 +1,6 @@
 import docService from "../service/doc-service.js";
 
-var foundedDocs;
+var foundedDocs = [];
 
 const CreatePages = (docs) => {
     docs.map((doc) => {
@@ -53,7 +53,7 @@ const WsDocController = (socket) => {
         const searchPromt = data.searchPromt;
         searchType && docService.searchDocs(searchType, searchPromt).then((docs) => {
             foundedDocs = docs;
-            socket.emit('TakeQuantityDocs', docs.length);
+            socket.emit('TakeDocsQuantity', docs.length);
         });
     });
 
